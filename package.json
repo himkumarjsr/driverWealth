@@ -1,0 +1,17 @@
+{
+  "name": "driverwealth",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev:backend": "./backend/.venv/bin/python -m uvicorn backend.main:app --reload --host 0.0.0.0 --port 8000",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "format:frontend": "npx prettier --write \"frontend/src/**/*.{js,jsx,css}\" \"frontend/*.{js,json,html}\"",
+    "format:backend": "./backend/.venv/bin/black backend",
+    "format": "npm run format:frontend && npm run format:backend"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "prettier": "^3.8.3"
+  }
+}
